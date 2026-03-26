@@ -1,0 +1,133 @@
+﻿# verificación de identidad
+
+
+clave_correcta = "1234"
+intentos = 0
+        
+while intentos < 3:
+    clave = input("Ingrese la clave: ")
+
+
+    if clave == clave_correcta:
+        print("Acceso otorgado")
+                break
+    else:
+                intentos += 1
+        if intentos == 3:
+                    print("Acceso denegado")
+        else:
+            print("Vuelva a ingresar la clave")
+        
+# programa de facturación
+
+
+def calculo_y_print(precio_unitario, cantidad):
+    total = precio_unitario * cantidad
+            print("Se han sumado", total, "$")
+            return total
+
+
+total_general = 0
+
+
+while True:
+    precio_input = input("Ingrese precio del producto (ENTER para terminar): ")
+
+
+            if precio_input == "":
+                break
+
+
+            precio = float(precio_input)
+            cantidad = int(input("Ingrese cantidad: "))
+
+
+            subtotal = calculo_y_print(precio, cantidad)
+            total_general += subtotal
+
+
+print("Importe final:", total_general, "$")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# buscar menor o mayor
+
+
+
+
+lista = []
+
+
+for i in range(10):
+    valor = float(input("Ingrese valor: "))
+    lista.append(valor)
+
+
+print("1 - Buscar menor")
+print("2 - Buscar mayor")
+opcion = int(input("Opción: "))
+
+
+menor = min(lista)
+mayor = max(lista)
+
+
+if opcion == 1:
+    print("El menor es:", menor)
+elif opcion == 2:
+    print("El mayor es:", mayor)
+else:
+    print("Opción inválida")
+
+
+#  centro medico (cola de pacientes)
+  from collections import deque
+
+
+cola = deque()
+
+
+while True:
+    print("\n1 - Registrar paciente")
+    print("2 - Consultorio disponible")
+    print("3 - Salir")
+
+
+    opcion = input("Opción: ")
+
+
+    if opcion == "1":
+        nombre = input("Ingrese nombre del paciente: ")
+        cola.append(nombre)
+
+
+    elif opcion == "2":
+        if cola:
+            paciente = cola.popleft()
+            print("Pasa al consultorio:", paciente)
+        else:
+            print("No hay pacientes en espera")
+
+
+    elif opcion == "3":
+        print("Saliendo del programa")
+        break
+
+
+    else:
+        print("Opción inválida")

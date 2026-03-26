@@ -1,0 +1,65 @@
+﻿# Esto se tiene que usar con MySql
+
+
+SELECT Area, Apellido, Direccion, DNI
+FROM Oficina
+ORDER BY Area, DNI DESC;
+
+
+
+
+SELECT TOP (1) Id_empleado
+FROM Oficina
+ORDER BY Ingreso ASC;
+
+
+
+
+SELECT Apellido
+FROM Oficina
+WHERE Categoria LIKE '%S';
+
+
+
+
+SELECT Apellido
+FROM Oficina
+WHERE Apellido LIKE 'R%';
+
+
+
+
+SELECT COUNT(*) AS Cantidad
+FROM Oficina
+WHERE Area = 'RRHH';
+
+
+6) Cantidad de empleados por Sector
+SELECT Sector, COUNT(*) AS Cantidad
+FROM Oficina
+GROUP BY Sector;
+
+
+7) Suma de Premios por Sector
+SELECT Sector, SUM(Premio) AS SumaPremios
+FROM Oficina
+GROUP BY Sector;
+
+
+8) Sector que más sueldos paga (por total de sueldos)
+SELECT TOP (1) Sector, SUM(Sueldo) AS TotalSueldos
+FROM Oficina
+GROUP BY Sector
+ORDER BY SUM(Sueldo) DESC;
+
+
+9) Todos los datos ordenados desc por Apellido
+SELECT *
+FROM Oficina
+ORDER BY Apellido DESC;
+
+
+10) Apellidos con Sueldo entre 15000 y 18500
+SELECT Apellido
+FROM Oficina
+WHERE Sueldo BETWEEN 15000 AND 18500;
